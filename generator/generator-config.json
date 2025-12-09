@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "baseUrl": "http://localhost:3000/api",
+  "outputDirectories": {
+    "backend": {
+      "routes": "../src/routes/generated",
+      "controllers": "../src/controllers/generated",
+      "types": "../src/types/generated"
+    },
+    "frontend": {
+      "api": "./output/frontend/api",
+      "types": "./output/frontend/types",
+      "hooks": "./output/frontend/hooks"
+    },
+    "docs": "./output/docs"
+  },
+  "templateSettings": {
+    "backend": {
+      "framework": "express",
+      "typescript": true,
+      "includeValidation": true,
+      "includeErrorHandling": true
+    },
+    "frontend": {
+      "framework": "react",
+      "typescript": true,
+      "includeHooks": true,
+      "includeTypes": true,
+      "httpClient": "fetch"
+    }
+  },
+  "codeStyle": {
+    "indent": 2,
+    "quotes": "single",
+    "semicolons": true,
+    "trailingComma": "es5"
+  }
+}

@@ -1,0 +1,20 @@
+category,endpoint_name,method,path,description,requires_auth,requires_file,multiple_files,request_body,response_structure,settings_schema
+upload,upload_single,POST,/upload,Upload a single file,false,true,false,"{""file"": ""File""}","{""fileId"": ""string"", ""filename"": ""string"", ""size"": ""number"", ""mimetype"": ""string""}",{}
+upload,upload_multiple,POST,/upload/multiple,Upload multiple files,false,true,true,"{""files"": ""File[]""}","{""files"": [{""fileId"": ""string"", ""filename"": ""string""}]}",{}
+tools,process_tool,POST,/tools/:toolId/process,Process files with a specific tool,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string"", ""status"": ""string"", ""toolId"": ""string""}",{}
+jobs,get_job_status,GET,/jobs/:jobId,Get the status of a processing job,false,false,false,{},"{""jobId"": ""string"", ""status"": ""string"", ""progress"": ""number"", ""currentStep"": ""string""}",{}
+jobs,list_jobs,GET,/jobs,Get all jobs for the user,false,false,false,{},"{""jobs"": [{""jobId"": ""string"", ""status"": ""string""}]}",{}
+jobs,cancel_job,DELETE,/jobs/:jobId,Cancel a processing job,false,false,false,{},"{""message"": ""string""}",{}
+download,download_file,GET,/download/:jobId,Download processed file,false,false,false,{},Binary file data,{}
+download,download_info,GET,/download/:jobId/info,Get download file information,false,false,false,{},"{""filename"": ""string"", ""size"": ""number"", ""mimetype"": ""string""}",{}
+preview,pdf_info,GET,/preview/pdf/:fileId/info,Get PDF file information,false,false,false,{},"{""pageCount"": ""number"", ""title"": ""string"", ""pages"": []}",{}
+preview,pdf_page,GET,/preview/pdf/:fileId/page/:pageNum,Get specific PDF page as image,false,false,false,{},Image data,{}
+health,health_check,GET,/health,Check API health status,false,false,false,{},"{""status"": ""string"", ""uptime"": ""number"", ""redis"": ""string""}",{}
+pdf,pdf_merge,POST,/tools/pdf-merge,Merge multiple PDF files,false,false,true,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""order"": ""string""}"
+pdf,pdf_split,POST,/tools/pdf-split,Split PDF into multiple files,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""mode"": ""pages|range|individual"", ""pagesPerFile"": ""number""}"
+pdf,pdf_compress,POST,/tools/pdf-compress,Compress PDF file size,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""quality"": ""screen|ebook|printer""}"
+pdf,pdf_watermark,POST,/tools/pdf-watermark,Add watermark to PDF,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""text"": ""string"", ""opacity"": ""number"", ""rotation"": ""number""}"
+image,image_resize,POST,/tools/image-resize,Resize image dimensions,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""width"": ""number"", ""height"": ""number"", ""maintainAspect"": ""boolean""}"
+image,image_compress,POST,/tools/image-compress,Compress image file size,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""quality"": ""number"", ""format"": ""jpg|png|webp""}"
+word,word_to_pdf,POST,/tools/word-to-pdf,Convert Word to PDF,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{}"
+excel,excel_to_csv,POST,/tools/excel-to-csv,Convert Excel to CSV,false,false,false,"{""fileIds"": [""string""], ""settings"": {}}","{""jobId"": ""string""}","{""sheetName"": ""string"", ""delimiter"": "",""}"}
