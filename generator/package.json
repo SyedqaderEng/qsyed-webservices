@@ -1,0 +1,31 @@
+{
+  "name": "dynamic-template-generator",
+  "version": "1.0.0",
+  "description": "Dynamic template generator for backend and frontend from CSV API definitions",
+  "main": "index.ts",
+  "scripts": {
+    "generate": "ts-node index.ts",
+    "validate": "ts-node validate-csv.ts",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "generator",
+    "template",
+    "api",
+    "backend",
+    "frontend",
+    "code-generation",
+    "csv"
+  ],
+  "author": "Syed Qader",
+  "license": "MIT",
+  "dependencies": {
+    "csv-parser": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

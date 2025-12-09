@@ -1,0 +1,26 @@
+category,endpoint_name,method,path,description,requires_auth,requires_file,multiple_files,request_body,response_structure,settings_schema
+auth,register,POST,/auth/register,Register new user account,false,false,false,"{""email"": ""string"", ""password"": ""string"", ""name"": ""string""}","{""userId"": ""string"", ""token"": ""string"", ""email"": ""string""}",{}
+auth,login,POST,/auth/login,User login with credentials,false,false,false,"{""email"": ""string"", ""password"": ""string""}","{""token"": ""string"", ""userId"": ""string"", ""expiresIn"": ""number""}",{}
+auth,logout,POST,/auth/logout,Logout current user,true,false,false,{},"{""message"": ""string""}",{}
+product,list_products,GET,/products,List all products with pagination,false,false,false,{},"{""products"": [{""id"": ""string"", ""name"": ""string"", ""price"": ""number"", ""image"": ""string""}], ""total"": ""number"", ""page"": ""number""}",{}
+product,get_product,GET,/products/:productId,Get detailed product information,false,false,false,{},"{""id"": ""string"", ""name"": ""string"", ""description"": ""string"", ""price"": ""number"", ""stock"": ""number"", ""images"": [""string""], ""category"": ""string""}",{}
+product,create_product,POST,/products,Create new product (admin only),true,false,false,"{""name"": ""string"", ""description"": ""string"", ""price"": ""number"", ""stock"": ""number"", ""categoryId"": ""string""}","{""productId"": ""string"", ""created"": ""boolean""}",{}
+product,update_product,PUT,/products/:productId,Update product information,true,false,false,"{""name"": ""string"", ""price"": ""number"", ""stock"": ""number""}","{""productId"": ""string"", ""updated"": ""boolean""}",{}
+product,delete_product,DELETE,/products/:productId,Delete a product,true,false,false,{},"{""message"": ""string""}",{}
+product,upload_images,POST,/products/:productId/images,Upload product images,true,true,true,"{""files"": ""File[]""}","{""imageUrls"": [""string""], ""uploaded"": ""number""}",{}
+cart,get_cart,GET,/cart,Get current user shopping cart,true,false,false,{},"{""items"": [{""productId"": ""string"", ""name"": ""string"", ""quantity"": ""number"", ""price"": ""number""}], ""subtotal"": ""number"", ""tax"": ""number"", ""total"": ""number""}",{}
+cart,add_to_cart,POST,/cart/items,Add item to shopping cart,true,false,false,"{""productId"": ""string"", ""quantity"": ""number""}","{""cartId"": ""string"", ""itemId"": ""string"", ""itemCount"": ""number""}",{}
+cart,update_quantity,PUT,/cart/items/:itemId,Update cart item quantity,true,false,false,"{""quantity"": ""number""}","{""itemId"": ""string"", ""updated"": ""boolean""}",{}
+cart,remove_item,DELETE,/cart/items/:itemId,Remove item from cart,true,false,false,{},"{""message"": ""string"", ""itemCount"": ""number""}",{}
+cart,clear_cart,DELETE,/cart,Clear entire shopping cart,true,false,false,{},"{""message"": ""string""}",{}
+order,create_order,POST,/orders,Create new order from cart,true,false,false,"{""shippingAddress"": {""street"": ""string"", ""city"": ""string"", ""state"": ""string"", ""zip"": ""string""}, ""paymentMethod"": ""string""}","{""orderId"": ""string"", ""total"": ""number"", ""status"": ""string"", ""estimatedDelivery"": ""string""}",{}
+order,get_orders,GET,/orders,Get all user orders,true,false,false,{},"{""orders"": [{""orderId"": ""string"", ""total"": ""number"", ""status"": ""string"", ""createdAt"": ""string""}], ""total"": ""number""}",{}
+order,get_order_details,GET,/orders/:orderId,Get specific order details,true,false,false,{},"{""orderId"": ""string"", ""items"": [], ""total"": ""number"", ""status"": ""string"", ""shippingAddress"": {}, ""trackingNumber"": ""string""}",{}
+order,cancel_order,POST,/orders/:orderId/cancel,Cancel an order,true,false,false,"{""reason"": ""string""}","{""orderId"": ""string"", ""cancelled"": ""boolean"", ""refundAmount"": ""number""}",{}
+payment,create_payment,POST,/payments,Create payment for order,true,false,false,"{""orderId"": ""string"", ""method"": ""string"", ""amount"": ""number""}","{""paymentId"": ""string"", ""status"": ""string"", ""paymentUrl"": ""string""}",{}
+payment,get_payment,GET,/payments/:paymentId,Get payment status,true,false,false,{},"{""paymentId"": ""string"", ""orderId"": ""string"", ""status"": ""string"", ""amount"": ""number"", ""method"": ""string""}",{}
+review,create_review,POST,/products/:productId/reviews,Create product review,true,false,false,"{""rating"": ""number"", ""comment"": ""string""}","{""reviewId"": ""string"", ""productId"": ""string""}",{}
+review,get_reviews,GET,/products/:productId/reviews,Get product reviews,false,false,false,{},"{""reviews"": [{""reviewId"": ""string"", ""rating"": ""number"", ""comment"": ""string"", ""userName"": ""string""}], ""averageRating"": ""number""}",{}
+wishlist,get_wishlist,GET,/wishlist,Get user wishlist,true,false,false,{},"{""items"": [{""productId"": ""string"", ""name"": ""string"", ""price"": ""number""}]}",{}
+wishlist,add_to_wishlist,POST,/wishlist,Add product to wishlist,true,false,false,"{""productId"": ""string""}","{""wishlistId"": ""string"", ""itemCount"": ""number""}",{}
+wishlist,remove_from_wishlist,DELETE,/wishlist/:productId,Remove from wishlist,true,false,false,{},"{""message"": ""string""}",{}

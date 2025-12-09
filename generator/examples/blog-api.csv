@@ -1,0 +1,26 @@
+category,endpoint_name,method,path,description,requires_auth,requires_file,multiple_files,request_body,response_structure,settings_schema
+auth,register,POST,/auth/register,Register new user,false,false,false,"{""email"": ""string"", ""password"": ""string"", ""username"": ""string""}","{""userId"": ""string"", ""token"": ""string""}",{}
+auth,login,POST,/auth/login,Login user,false,false,false,"{""email"": ""string"", ""password"": ""string""}","{""token"": ""string"", ""user"": {}}",{}
+user,get_profile,GET,/users/:username,Get user profile,false,false,false,{},"{""id"": ""string"", ""username"": ""string"", ""bio"": ""string"", ""avatar"": ""string"", ""postCount"": ""number""}",{}
+user,update_profile,PUT,/users/me,Update own profile,true,false,false,"{""bio"": ""string"", ""displayName"": ""string""}","{""updated"": ""boolean""}",{}
+user,upload_avatar,POST,/users/me/avatar,Upload profile avatar,true,true,false,"{""file"": ""File""}","{""avatarUrl"": ""string""}",{}
+post,list_posts,GET,/posts,List all blog posts,false,false,false,{},"{""posts"": [{""id"": ""string"", ""title"": ""string"", ""excerpt"": ""string"", ""author"": ""string"", ""createdAt"": ""string""}], ""total"": ""number""}",{}
+post,get_post,GET,/posts/:postId,Get single blog post,false,false,false,{},"{""id"": ""string"", ""title"": ""string"", ""content"": ""string"", ""author"": {}, ""tags"": [""string""], ""createdAt"": ""string"", ""viewCount"": ""number""}",{}
+post,create_post,POST,/posts,Create new blog post,true,false,false,"{""title"": ""string"", ""content"": ""string"", ""tags"": [""string""], ""published"": ""boolean""}","{""postId"": ""string"", ""slug"": ""string""}",{}
+post,update_post,PUT,/posts/:postId,Update blog post,true,false,false,"{""title"": ""string"", ""content"": ""string"", ""tags"": [""string""]}","{""updated"": ""boolean""}",{}
+post,delete_post,DELETE,/posts/:postId,Delete blog post,true,false,false,{},"{""message"": ""string""}",{}
+post,upload_cover,POST,/posts/:postId/cover,Upload post cover image,true,true,false,"{""file"": ""File""}","{""coverUrl"": ""string""}",{}
+comment,get_comments,GET,/posts/:postId/comments,Get post comments,false,false,false,{},"{""comments"": [{""id"": ""string"", ""content"": ""string"", ""author"": ""string"", ""createdAt"": ""string""}], ""total"": ""number""}",{}
+comment,create_comment,POST,/posts/:postId/comments,Create comment,true,false,false,"{""content"": ""string""}","{""commentId"": ""string""}",{}
+comment,update_comment,PUT,/comments/:commentId,Update comment,true,false,false,"{""content"": ""string""}","{""updated"": ""boolean""}",{}
+comment,delete_comment,DELETE,/comments/:commentId,Delete comment,true,false,false,{},"{""message"": ""string""}",{}
+like,like_post,POST,/posts/:postId/like,Like a post,true,false,false,{},"{""liked"": ""boolean"", ""likeCount"": ""number""}",{}
+like,unlike_post,DELETE,/posts/:postId/like,Unlike a post,true,false,false,{},"{""unliked"": ""boolean"", ""likeCount"": ""number""}",{}
+tag,get_tags,GET,/tags,Get all tags,false,false,false,{},"{""tags"": [{""name"": ""string"", ""postCount"": ""number""}]}",{}
+tag,get_posts_by_tag,GET,/tags/:tagName/posts,Get posts by tag,false,false,false,{},"{""posts"": [], ""tag"": ""string""}",{}
+follow,follow_user,POST,/users/:userId/follow,Follow a user,true,false,false,{},"{""following"": ""boolean"", ""followerCount"": ""number""}",{}
+follow,unfollow_user,DELETE,/users/:userId/follow,Unfollow a user,true,false,false,{},"{""following"": ""boolean""}",{}
+follow,get_followers,GET,/users/:userId/followers,Get user followers,false,false,false,{},"{""followers"": [{""id"": ""string"", ""username"": ""string""}], ""total"": ""number""}",{}
+follow,get_following,GET,/users/:userId/following,Get users being followed,false,false,false,{},"{""following"": [{""id"": ""string"", ""username"": ""string""}], ""total"": ""number""}",{}
+search,search_posts,GET,/search/posts,Search blog posts,false,false,false,{},"{""results"": [], ""total"": ""number"", ""query"": ""string""}",{}
+search,search_users,GET,/search/users,Search users,false,false,false,{},"{""results"": [], ""total"": ""number""}",{}

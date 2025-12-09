@@ -1,0 +1,41 @@
+category,endpoint_name,method,path,description,requires_auth,requires_file,multiple_files,request_body,response_structure,settings_schema
+auth,register,POST,/auth/register,Register a new user,false,false,false,"{""email"": ""string"", ""password"": ""string"", ""name"": ""string""}","{""userId"": ""string"", ""token"": ""string"", ""email"": ""string""}",{}
+auth,login,POST,/auth/login,Login user,false,false,false,"{""email"": ""string"", ""password"": ""string""}","{""token"": ""string"", ""userId"": ""string"", ""expiresIn"": ""number""}",{}
+auth,logout,POST,/auth/logout,Logout user,true,false,false,{},"{""message"": ""string""}",{}
+auth,refresh_token,POST,/auth/refresh,Refresh access token,false,false,false,"{""refreshToken"": ""string""}","{""token"": ""string"", ""expiresIn"": ""number""}",{}
+user,get_profile,GET,/users/me,Get current user profile,true,false,false,{},"{""id"": ""string"", ""email"": ""string"", ""name"": ""string"", ""avatar"": ""string""}",{}
+user,update_profile,PUT,/users/me,Update user profile,true,false,false,"{""name"": ""string"", ""bio"": ""string""}","{""id"": ""string"", ""updated"": ""boolean""}",{}
+user,upload_avatar,POST,/users/me/avatar,Upload profile avatar,true,true,false,"{""file"": ""File""}","{""avatarUrl"": ""string"", ""uploaded"": ""boolean""}",{}
+user,get_user,GET,/users/:userId,Get user by ID,false,false,false,{},"{""id"": ""string"", ""name"": ""string"", ""avatar"": ""string""}",{}
+product,list_products,GET,/products,List all products,false,false,false,{},"{""products"": [{""id"": ""string"", ""name"": ""string"", ""price"": ""number""}], ""total"": ""number""}",{}
+product,get_product,GET,/products/:productId,Get product details,false,false,false,{},"{""id"": ""string"", ""name"": ""string"", ""description"": ""string"", ""price"": ""number"", ""stock"": ""number""}",{}
+product,create_product,POST,/products,Create new product,true,false,false,"{""name"": ""string"", ""description"": ""string"", ""price"": ""number"", ""stock"": ""number""}","{""productId"": ""string"", ""created"": ""boolean""}",{}
+product,update_product,PUT,/products/:productId,Update product,true,false,false,"{""name"": ""string"", ""price"": ""number""}","{""productId"": ""string"", ""updated"": ""boolean""}",{}
+product,delete_product,DELETE,/products/:productId,Delete product,true,false,false,{},"{""message"": ""string""}",{}
+product,upload_images,POST,/products/:productId/images,Upload product images,true,true,true,"{""files"": ""File[]""}","{""imageUrls"": [""string""], ""uploaded"": ""number""}",{}
+cart,get_cart,GET,/cart,Get user cart,true,false,false,{},"{""items"": [{""productId"": ""string"", ""quantity"": ""number"", ""price"": ""number""}], ""total"": ""number""}",{}
+cart,add_to_cart,POST,/cart/items,Add item to cart,true,false,false,"{""productId"": ""string"", ""quantity"": ""number""}","{""cartId"": ""string"", ""itemId"": ""string""}",{}
+cart,update_cart_item,PUT,/cart/items/:itemId,Update cart item,true,false,false,"{""quantity"": ""number""}","{""itemId"": ""string"", ""updated"": ""boolean""}",{}
+cart,remove_from_cart,DELETE,/cart/items/:itemId,Remove item from cart,true,false,false,{},"{""message"": ""string""}",{}
+cart,clear_cart,DELETE,/cart,Clear entire cart,true,false,false,{},"{""message"": ""string""}",{}
+order,create_order,POST,/orders,Create new order,true,false,false,"{""cartId"": ""string"", ""shippingAddress"": {""street"": ""string"", ""city"": ""string""}}","{""orderId"": ""string"", ""total"": ""number"", ""status"": ""string""}",{}
+order,get_orders,GET,/orders,Get user orders,true,false,false,{},"{""orders"": [{""orderId"": ""string"", ""total"": ""number"", ""status"": ""string""}], ""total"": ""number""}",{}
+order,get_order,GET,/orders/:orderId,Get order details,true,false,false,{},"{""orderId"": ""string"", ""items"": [], ""total"": ""number"", ""status"": ""string"", ""createdAt"": ""string""}",{}
+order,cancel_order,POST,/orders/:orderId/cancel,Cancel an order,true,false,false,{},"{""orderId"": ""string"", ""cancelled"": ""boolean""}",{}
+payment,create_payment,POST,/payments,Create payment,true,false,false,"{""orderId"": ""string"", ""method"": ""string"", ""amount"": ""number""}","{""paymentId"": ""string"", ""status"": ""string"", ""paymentUrl"": ""string""}",{}
+payment,get_payment_status,GET,/payments/:paymentId,Get payment status,true,false,false,{},"{""paymentId"": ""string"", ""status"": ""string"", ""amount"": ""number""}",{}
+notification,get_notifications,GET,/notifications,Get user notifications,true,false,false,{},"{""notifications"": [{""id"": ""string"", ""message"": ""string"", ""read"": ""boolean""}], ""unread"": ""number""}",{}
+notification,mark_as_read,PUT,/notifications/:notificationId/read,Mark notification as read,true,false,false,{},"{""notificationId"": ""string"", ""read"": ""boolean""}",{}
+analytics,get_dashboard,GET,/analytics/dashboard,Get analytics dashboard,true,false,false,{},"{""totalUsers"": ""number"", ""totalOrders"": ""number"", ""revenue"": ""number"", ""growth"": ""number""}",{}
+analytics,get_product_stats,GET,/analytics/products/:productId,Get product analytics,true,false,false,{},"{""productId"": ""string"", ""views"": ""number"", ""sales"": ""number"", ""revenue"": ""number""}",{}
+search,search_products,GET,/search/products,Search products,false,false,false,{},"{""results"": [], ""total"": ""number"", ""page"": ""number""}",{}
+search,search_users,GET,/search/users,Search users,true,false,false,{},"{""results"": [], ""total"": ""number"", ""page"": ""number""}",{}
+webhook,github_webhook,POST,/webhooks/github,GitHub webhook handler,false,false,false,"{""action"": ""string"", ""repository"": {}}","{""received"": ""boolean""}",{}
+webhook,stripe_webhook,POST,/webhooks/stripe,Stripe webhook handler,false,false,false,"{""type"": ""string"", ""data"": {}}","{""received"": ""boolean""}",{}
+file,upload_file,POST,/files/upload,Upload a file,true,true,false,"{""file"": ""File""}","{""fileId"": ""string"", ""url"": ""string"", ""size"": ""number""}",{}
+file,upload_multiple,POST,/files/upload/multiple,Upload multiple files,true,true,true,"{""files"": ""File[]""}","{""files"": [{""fileId"": ""string"", ""url"": ""string""}]}",{}
+file,download_file,GET,/files/:fileId/download,Download a file,true,false,false,{},Binary file data,{}
+file,delete_file,DELETE,/files/:fileId,Delete a file,true,false,false,{},"{""message"": ""string""}",{}
+admin,get_all_users,GET,/admin/users,Get all users (admin),true,false,false,{},"{""users"": [], ""total"": ""number"", ""page"": ""number""}",{}
+admin,ban_user,POST,/admin/users/:userId/ban,Ban a user,true,false,false,"{""reason"": ""string""}","{""userId"": ""string"", ""banned"": ""boolean""}",{}
+admin,get_system_stats,GET,/admin/stats,Get system statistics,true,false,false,{},"{""totalUsers"": ""number"", ""activeUsers"": ""number"", ""totalOrders"": ""number"", ""systemHealth"": ""string""}",{}
